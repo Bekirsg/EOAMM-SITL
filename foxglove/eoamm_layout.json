@@ -1,0 +1,145 @@
+{
+  "$schema": "https://foxglove.dev/schema/studio-layout.json",
+  "configById": {},
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "first": {
+      "first": {
+        "first": {
+          "activeTabId": "tab1",
+          "id": "panel-1",
+          "tabs": [
+            {
+              "id": "tab1",
+              "title": "3D View",
+              "layout": {
+                "id": "3D!foxglove.3d",
+                "type": "panel"
+              }
+            }
+          ],
+          "type": "tab"
+        },
+        "second": {
+          "activeTabId": "tab2",
+          "id": "panel-2",
+          "tabs": [
+            {
+              "id": "tab2",
+              "title": "Plot — Joint Torques",
+              "layout": {
+                "id": "Plot!joints",
+                "type": "panel"
+              }
+            }
+          ],
+          "type": "tab"
+        },
+        "direction": "column",
+        "splitPercentage": 60
+      },
+      "second": {
+        "activeTabId": "tab3",
+        "id": "panel-3",
+        "tabs": [
+          {
+            "id": "tab3",
+            "title": "Plot — Tracking Error",
+            "layout": {
+              "id": "Plot!error",
+              "type": "panel"
+            }
+          }
+        ],
+        "type": "tab"
+      },
+      "direction": "row",
+      "splitPercentage": 65
+    },
+    "second": {
+      "first": {
+        "id": "panel-4",
+        "activeTabId": "tab4",
+        "tabs": [
+          {
+            "id": "tab4",
+            "title": "Raw Messages",
+            "layout": {
+              "id": "RawMessages!diag",
+              "type": "panel"
+            }
+          }
+        ],
+        "type": "tab"
+      },
+      "second": {
+        "id": "panel-5",
+        "activeTabId": "tab5",
+        "tabs": [
+          {
+            "id": "tab5",
+            "title": "Log",
+            "layout": {
+              "id": "Log!ros",
+              "type": "panel"
+            }
+          }
+        ],
+        "type": "tab"
+      },
+      "direction": "column",
+      "splitPercentage": 50
+    },
+    "direction": "row",
+    "splitPercentage": 70
+  },
+  "panelsState": {
+    "3D!foxglove.3d": {
+      "followTf": "base_link",
+      "scene": {
+        "syncCamera": false,
+        "backgroundColor": "#080d14",
+        "labelScaleFactor": 1
+      },
+      "topics": {
+        "/joint_states": { "visible": true },
+        "/scan": { "visible": true, "colorField": "intensity" },
+        "/odom": { "visible": true }
+      }
+    },
+    "Plot!joints": {
+      "title": "Joint Torques τ₁–τ₆",
+      "paths": [
+        { "value": "/joint_states.effort.0", "enabled": true, "timestampMethod": "receiveTime", "label": "τ₁" },
+        { "value": "/joint_states.effort.1", "enabled": true, "timestampMethod": "receiveTime", "label": "τ₂" },
+        { "value": "/joint_states.effort.2", "enabled": true, "timestampMethod": "receiveTime", "label": "τ₃" },
+        { "value": "/joint_states.effort.3", "enabled": true, "timestampMethod": "receiveTime", "label": "τ₄" },
+        { "value": "/joint_states.effort.4", "enabled": true, "timestampMethod": "receiveTime", "label": "τ₅" },
+        { "value": "/joint_states.effort.5", "enabled": true, "timestampMethod": "receiveTime", "label": "τ₆" }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true
+    },
+    "Plot!error": {
+      "title": "Tracking Error ‖e(t)‖",
+      "paths": [
+        { "value": "/tracking_error.pose.position.x", "enabled": true, "label": "eₓ" },
+        { "value": "/tracking_error.pose.position.y", "enabled": true, "label": "eᵧ" },
+        { "value": "/tracking_error.pose.position.z", "enabled": true, "label": "e_z" }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true
+    },
+    "RawMessages!diag": {
+      "topicPath": "/rl_diagnostics"
+    },
+    "Log!ros": {
+      "searchTerms": [],
+      "minLogLevel": 1
+    }
+  }
+}

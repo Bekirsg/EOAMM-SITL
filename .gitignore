@@ -1,0 +1,58 @@
+# RL model checkpoints (binary — not tracked)
+models/
+
+# Recorded sessions (large rosbag2 files)
+data/sessions/
+
+# Environment variables (contains secret keys)
+.env
+frontend/.env
+frontend/.env.local
+
+# Build outputs
+simulation/build/
+simulation/install/
+simulation/log/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.eslintcache
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+
+*.env
+
+#Workspace
+workspace_build/
+workspace_install/
+workspace_log/
+
+
+
+# Python & Yapay Zeka
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+models/*.pt
+data/*.db3
+data/*.mcap
+
+# İşletim Sistemi
+.DS_Store
+Thumbs.db

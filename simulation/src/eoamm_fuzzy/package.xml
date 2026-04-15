@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>eoamm_fuzzy</name>
+  <version>1.0.0</version>
+  <description>Mamdani Fuzzy Logic Supervisor for EOAMM-SITL.
+    Implements the 9-rule fuzzy supervisor from Section 4.7/10.2.
+    Publishes α/β blending weights on /fuzzy_output at 100 Hz.
+  </description>
+  <maintainer email="eoamm@robotics.dev">EOAMM Team</maintainer>
+  <license>Apache-2.0</license>
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

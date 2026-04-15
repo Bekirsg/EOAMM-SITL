@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts ─────────────────────────────────────────────────────── */
+:root {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Color palette — deep space / tech aesthetic */
+  --color-bg-base:      #080d14;
+  --color-bg-surface:   #0f1822;
+  --color-bg-elevated:  #162030;
+  --color-bg-card:      #1a2640;
+
+  --color-border:       #243046;
+  --color-border-light: #2e3d58;
+
+  --color-accent-blue:  #3b82f6;
+  --color-accent-cyan:  #06b6d4;
+  --color-accent-green: #10b981;
+  --color-accent-amber: #f59e0b;
+  --color-accent-red:   #ef4444;
+  --color-accent-purple:#a855f7;
+
+  --color-text-primary:   #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted:     #475569;
+
+  /* Glow effects */
+  --glow-blue:   0 0 20px rgba(59, 130, 246, 0.3);
+  --glow-cyan:   0 0 20px rgba(6, 182, 212, 0.3);
+  --glow-green:  0 0 20px rgba(16, 185, 129, 0.3);
+  --glow-amber:  0 0 20px rgba(245, 158, 11, 0.3);
+  --glow-red:    0 0 20px rgba(239, 68, 68, 0.4);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+}
+
+/* ── Global Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+  background-color: var(--color-bg-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root { height: 100%; }
+
+/* ── Typography ───────────────────────────────────────────────────────── */
+code, pre, .mono { font-family: var(--font-mono); }
+
+/* ── Scrollbar styling ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-surface); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent-blue); }
+
+/* ── Glass morphism card ──────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(22, 32, 48, 0.8);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card:hover {
+  border-color: var(--color-border-light);
+  transition: border-color var(--transition-normal);
+}
+
+/* ── Animated gradient border ─────────────────────────────────────────── */
+.gradient-border {
+  position: relative;
+  border-radius: 12px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4, #a855f7);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.gradient-border:hover::before { opacity: 1; }
+
+/* ── Status indicators ────────────────────────────────────────────────── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.connected {
+  background: var(--color-accent-green);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+.status-dot.disconnected {
+  background: var(--color-accent-red);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+.status-dot.reconnecting {
+  background: var(--color-accent-amber);
+  animation: pulse-amber 1s ease-in-out infinite;
+}
+
+/* ── Animations ───────────────────────────────────────────────────────── */
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
+  50%       { opacity: 0.7; box-shadow: 0 0 16px rgba(16, 185, 129, 0.8); }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(20px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-slide-in { animation: slide-in-right 0.3s ease forwards; }
+.animate-fade-in  { animation: fade-in 0.3s ease forwards; }
+
+/* ── Warning / Alert states ───────────────────────────────────────────── */
+.singularity-warning {
+  border-color: var(--color-accent-amber) !important;
+  box-shadow: var(--glow-amber);
+  animation: pulse-amber 1s ease-in-out infinite;
+}
+
+.singularity-critical {
+  border-color: var(--color-accent-red) !important;
+  box-shadow: var(--glow-red);
+}
+
+/* ── Value displays ───────────────────────────────────────────────────── */
+.metric-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* ── KaTeX overrides ──────────────────────────────────────────────────── */
+.katex { font-size: 1.1em; color: var(--color-text-primary); }
+.katex-display { margin: 0.75em 0; }
+
+/* ── Recharts overrides ───────────────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--color-border);
+}
+
+.recharts-text { fill: var(--color-text-secondary) !important; }
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+  border-radius: 8px !important;
+}
+
+/* ── Panel header ─────────────────────────────────────────────────────── */
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+/* ── Slider track/thumb overrides (Radix UI) ──────────────────────────── */
+[data-radix-slider-root] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  touch-action: none;
+  width: 100%;
+  height: 20px;
+}
+
+[data-radix-slider-track] {
+  background-color: var(--color-bg-elevated);
+  position: relative;
+  flex-grow: 1;
+  border-radius: 9999px;
+  height: 4px;
+}
+
+[data-radix-slider-range] {
+  position: absolute;
+  background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-cyan));
+  border-radius: 9999px;
+  height: 100%;
+}
+
+[data-radix-slider-thumb] {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border: 2px solid var(--color-accent-blue);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+[data-radix-slider-thumb]:hover {
+  border-color: var(--color-accent-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+[data-radix-slider-thumb]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+}

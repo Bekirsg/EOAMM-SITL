@@ -1,0 +1,22 @@
+﻿src/components/ai/LogInterpreter.tsx(8,1): error TS6133: 'React' is declared but its value is never read.
+src/components/education/FormulaExplainer.tsx(9,8): error TS6133: 'React' is declared but its value is never read.
+src/components/education/FormulaExplainer.tsx(10,39): error TS7016: Could not find a declaration file for module 'react-katex'. 'C:/Users/SAMET/Desktop/EOAMM-SITL/frontend/node_modules/react-katex/dist/react-katex.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/react-katex` if it exists or add a new declaration (.d.ts) file containing `declare module 'react-katex';`
+src/components/education/StepByStepDerivation.tsx(13,39): error TS7016: Could not find a declaration file for module 'react-katex'. 'C:/Users/SAMET/Desktop/EOAMM-SITL/frontend/node_modules/react-katex/dist/react-katex.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/react-katex` if it exists or add a new declaration (.d.ts) file containing `declare module 'react-katex';`
+src/components/layout/Dashboard.tsx(11,1): error TS6133: 'React' is declared but its value is never read.
+src/components/layout/EngineerView.tsx(24,1): error TS6133: 'React' is declared but its value is never read.
+src/components/layout/StudentView.tsx(13,1): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/ControlBlendIndicator.tsx(8,1): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/ControlBlendIndicator.tsx(17,9): error TS6133: 'beta' is declared but its value is never read.
+src/components/panels/EnergyGauge.tsx(8,1): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/ErrorCurvePlot.tsx(10,1): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/JacobianPanel.tsx(8,1): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/ModeSelector.tsx(12,1): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/RewardWeightPanel.tsx(9,8): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/RobotViewer3D.tsx(9,8): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/TargetControlPanel.tsx(15,8): error TS6133: 'React' is declared but its value is never read.
+src/components/panels/TorquePlot.tsx(12,1): error TS6133: 'React' is declared but its value is never read.
+src/services/claudeApi.ts(52,31): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/services/claudeApi.ts(59,31): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/store/rosStore.ts(116,30): error TS2339: Property 'env' does not exist on type 'ImportMeta'.

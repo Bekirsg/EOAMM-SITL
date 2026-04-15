@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>eoamm_control</name>
+  <version>1.0.0</version>
+  <description>Classical controller for EOAMM-SITL.
+    Implements Computed Torque Control (CTC) using Euler-Lagrange dynamics,
+    a standard PID controller for comparison, and a safety guard node.
+    All nodes run at 100 Hz using rclcpp::WallTimer.
+  </description>
+
+  <maintainer email="eoamm@robotics.dev">EOAMM Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>eoamm_interfaces</depend>
+  <depend>eigen3_cmake_module</depend>
+  <depend>libeigen3-dev</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

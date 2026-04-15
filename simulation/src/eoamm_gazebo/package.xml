@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>eoamm_gazebo</name>
+  <version>1.0.0</version>
+  <description>Gazebo simulation launch and world files for EOAMM-SITL.</description>
+  <maintainer email="eoamm@robotics.dev">EOAMM Team</maintainer>
+  <license>Apache-2.0</license>
+  <depend>rclpy</depend>
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <depend>gazebo_ros</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>joint_state_publisher</depend>
+  <depend>xacro</depend>
+  <depend>eoamm_description</depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

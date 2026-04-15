@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="eoamm_arm">
+
+  <xacro:property name="d1" value="0.089159"/>
+  <xacro:property name="a2" value="0.425"/>
+  <xacro:property name="a3" value="0.39225"/>
+  <xacro:property name="d4" value="0.10915"/>
+  <xacro:property name="d5" value="0.09465"/>
+  <xacro:property name="d6" value="0.0823"/>
+
+  <xacro:property name="m1" value="3.761"/>
+  <xacro:property name="m2" value="8.393"/>
+  <xacro:property name="m3" value="2.275"/>
+  <xacro:property name="m4" value="1.219"/>
+  <xacro:property name="m5" value="1.219"/>
+  <xacro:property name="m6" value="0.5"/>
+
+  <xacro:property name="r_link" value="0.035"/>
+  <xacro:property name="joint_velocity_limit"  value="3.14159"/>
+  <xacro:property name="joint_effort_limit"    value="150.0"/>
+
+  <xacro:macro name="cylinder_inertia" params="m r l">
+    <inertia
+      ixx="${m*(3*r*r+l*l)/12.0}" ixy="0.0" ixz="0.0"
+      iyy="${m*(3*r*r+l*l)/12.0}" iyz="0.0"
+      izz="${m*r*r/2.0}"/>
+  </xacro:macro>
+
+  <xacro:macro name="arm_link" params="link_name mass length radius color_r color_g color_b">
+    <link name="${link_name}">
+      <visual>
+        <origin xyz="0 0 ${length/2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+        <material name="${link_name}_mat">
+          <color rgba="${color_r} ${color_g} ${color_b} 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${length/2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 ${length/2.0}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <xacro:cylinder_inertia m="${mass}" r="${radius}" l="${length}"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="revolute_joint" params="joint_name parent child origin_xyz origin_rpy axis_xyz lower upper">
+    <joint name="${joint_name}" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${origin_xyz}" rpy="${origin_rpy}"/>
+      <axis xyz="${axis_xyz}"/>
+      <limit lower="${lower}" upper="${upper}"
+             effort="${joint_effort_limit}"
+             velocity="${joint_velocity_limit}"/>
+      <dynamics damping="10.0" friction="0.1"/>
+    </joint>
+  </xacro:macro>
+
+  <link name="arm_base_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.055" length="0.05"/>
+      </geometry>
+      <material name="arm_base_mat">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.055" length="0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="4.0"/>
+      <inertia ixx="0.00443" ixy="0" ixz="0" iyy="0.00443" iyz="0" izz="0.00675"/>
+    </inertial>
+  </link>
+
+  <xacro:arm_link link_name="link_1" mass="${m1}" length="0.12" radius="${r_link}" color_r="0.15" color_g="0.15" color_b="0.15"/>
+  <xacro:revolute_joint joint_name="joint_1" parent="arm_base_link" child="link_1" origin_xyz="0 0 ${d1}" origin_rpy="0 0 0" axis_xyz="0 0 1" lower="-3.14159" upper="3.14159"/>
+
+  <xacro:arm_link link_name="link_2" mass="${m2}" length="${a2}" radius="${r_link}" color_r="0.4" color_g="0.4" color_b="0.43"/>
+  <xacro:revolute_joint joint_name="joint_2" parent="link_1" child="link_2" origin_xyz="0 0 0.12" origin_rpy="1.570796 0 0" axis_xyz="0 1 0" lower="-3.14159" upper="3.14159"/>
+
+  <xacro:arm_link link_name="link_3" mass="${m3}" length="${a3}" radius="${r_link - 0.005}" color_r="0.25" color_g="0.25" color_b="0.25"/>
+  <xacro:revolute_joint joint_name="joint_3" parent="link_2" child="link_3" origin_xyz="${a2} 0 0" origin_rpy="0 0 0" axis_xyz="0 1 0" lower="-3.14159" upper="3.14159"/>
+
+  <xacro:arm_link link_name="link_4" mass="${m4}" length="0.12" radius="0.025" color_r="0.4" color_g="0.4" color_b="0.43"/>
+  <xacro:revolute_joint joint_name="joint_4" parent="link_3" child="link_4" origin_xyz="${a3} 0 0" origin_rpy="1.570796 0 0" axis_xyz="0 1 0" lower="-3.14159" upper="3.14159"/>
+
+  <xacro:arm_link link_name="link_5" mass="${m5}" length="0.1" radius="0.025" color_r="0.25" color_g="0.25" color_b="0.25"/>
+  <xacro:revolute_joint joint_name="joint_5" parent="link_4" child="link_5" origin_xyz="0 ${d4} 0" origin_rpy="-1.570796 0 0" axis_xyz="0 0 1" lower="-3.14159" upper="3.14159"/>
+
+  <xacro:arm_link link_name="link_6" mass="${m6}" length="0.08" radius="0.02" color_r="0.1" color_g="0.1" color_b="0.1"/>
+  <xacro:revolute_joint joint_name="joint_6" parent="link_5" child="link_6" origin_xyz="0 ${d5} 0" origin_rpy="1.570796 0 0" axis_xyz="0 1 0" lower="-3.14159" upper="3.14159"/>
+
+  <link name="ee_link">
+    <visual>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+      <material name="ee_mat">
+        <color rgba="0.0 1.0 1.0 0.8"/>
+      </material>
+    </visual>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="ee_joint" type="fixed">
+    <parent link="link_6"/>
+    <child link="ee_link"/>
+    <origin xyz="0 ${d6} 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="ft_sensor_link">
+    <inertial>
+      <mass value="0.01"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="ft_sensor_joint" type="fixed">
+    <parent link="ee_link"/>
+    <child link="ft_sensor_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="arm_base_link"><material>Gazebo/Black</material></gazebo>
+  <gazebo reference="link_1"><material>Gazebo/DarkGrey</material><mu1>0.2</mu1><mu2>0.2</mu2></gazebo>
+  <gazebo reference="link_2"><material>Gazebo/White</material><mu1>0.2</mu1><mu2>0.2</mu2></gazebo>
+  <gazebo reference="link_3"><material>Gazebo/Grey</material></gazebo>
+  <gazebo reference="link_4"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="link_5"><material>Gazebo/Grey</material></gazebo>
+  <gazebo reference="link_6"><material>Gazebo/Black</material></gazebo>
+  <gazebo reference="ee_link">
+    <material>Gazebo/Turquoise</material>
+  </gazebo>
+
+  
+
+  <!-- gazebo_ros2_control handles the joint state publishing -->
+
+  </robot>
